@@ -1,3 +1,27 @@
+# Changelog Generator
+
+A GitHub Action that compares the commit differences between two branches
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://jaywcjlove.github.io/#/sponsor) [![Follow On X](https://img.shields.io/badge/Follow%20on%20X-333333?logo=x&logoColor=white)](https://x.com/jaywcjlove) [![Build & Test](https://github.com/jaywcjlove/changelog-generator/actions/workflows/changelog.yml/badge.svg)](https://github.com/jaywcjlove/changelog-generator/actions/workflows/changelog.yml) [![Repo Dependents](https://badgen.net/github/dependents-repo/jaywcjlove/changelog-generator)](https://github.com/jaywcjlove/changelog-generator/network/dependents)
+
+## Table of contents
+
+- [Bugs](#bugs)
+- [Feature](#feature)
+- [Improve](#improve)
+- [Misc](#misc)
+- [Unknown](#unknown)
+- [GETTING STARTED](#getting-started)
+- [Inputs](#inputs)
+- [Outputs](#outputs)
+- [Troubleshooting](#troubleshooting)
+- [See also](#see-also)
+- [Acknowledgements](#acknowledgements)
+- [Example](#example)
+- [Contributors](#contributors)
+
+---
+
 <div markdown="1">
   <sup>Using <a href="https://wangchujiang.com/#/app" target="_blank">my app</a> is also a way to <a href="https://wangchujiang.com/#/sponsor" target="_blank">support</a> me:</sup>
   <br>
@@ -40,10 +64,6 @@
 Changelog Generator
 ===
 
-[![Buy me a coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://jaywcjlove.github.io/#/sponsor)
-[![Follow On X](https://img.shields.io/badge/Follow%20on%20X-333333?logo=x&logoColor=white)](https://x.com/jaywcjlove)
-[![Build & Test](https://github.com/jaywcjlove/changelog-generator/actions/workflows/changelog.yml/badge.svg)](https://github.com/jaywcjlove/changelog-generator/actions/workflows/changelog.yml)
-[![Repo Dependents](https://badgen.net/github/dependents-repo/jaywcjlove/changelog-generator)](https://github.com/jaywcjlove/changelog-generator/network/dependents)
 [![Coverage Status](https://jaywcjlove.github.io/changelog-generator/badges.svg)](https://jaywcjlove.github.io/changelog-generator/lcov-report/)
 
 This [Action](https://github.com/actions) returns a markdown formatted changelog between two git references. There are other projects that use milestones, labeled PRs, etc. Those are just to much work for simple projects.
@@ -53,7 +73,6 @@ This [Action](https://github.com/actions) returns a markdown formatted changelog
 </a>
 
 I just wanted a simple way to populate the body of a GitHub Release.
-
 
 ```yml
 - run: echo "previous_tag=$(git describe --tags --abbrev=0 2>/dev/null || echo '')" >> $GITHUB_ENV
@@ -84,7 +103,7 @@ Then you can to use the resulting changelog.
       ${{ steps.changelog.outputs.compareurl }}
 
       ${{ steps.changelog.outputs.changelog }}
-      
+
       Document Website: https://raw.githack.com/jaywcjlove/changelog-generator/${{ steps.changelog.outputs.gh-pages-short-hash }}/index.html
 ```
 
@@ -104,7 +123,7 @@ Define the log display template ([#111](https://github.com/jaywcjlove/changelog-
       {{feat}}
       ## Improve
       {{refactor,perf,clean}}
-      ## Misc 
+      ## Misc
       {{chore,style,ci||🔶 Nothing change}}
       ## Unknown
       {{__unknown__}}
@@ -146,7 +165,7 @@ Only use the following Git Commit Messages. A simple and small footprint is crit
   │     │         │
   │     │         └─⫸ Summary in present tense. Not capitalized. No period at the end.
   │     │
-  │     └─⫸ Commit Scope: 
+  │     └─⫸ Commit Scope:
   │            animations|bazel|benchpress|common|compiler|compiler-cli|core|
   │            elements|forms|http|language-service|localize|platform-browser|
   │            platform-browser-dynamic|platform-server|router|service-worker|
@@ -246,6 +265,10 @@ As always, thanks to our amazing contributors!
 
 Made with [action-contributors](https://github.com/jaywcjlove/github-action-contributors).
 
+## Contributing
+
+Open an issue before a large change.
+
 ## License
 
-The scripts and documentation in this project are released under the [MIT License](./LICENSE)
+`MIT` — see [LICENSE](LICENSE), which is the original licence and has not been modified.
